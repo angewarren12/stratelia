@@ -1,0 +1,268 @@
+l<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test API PHP Pure - Sous-Actions Stratelia</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .section h2 {
+            color: #34495e;
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            background-color: #27ae60;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #229954;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .error {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        .success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        .endpoint {
+            background-color: #e8f5e8;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-family: monospace;
+        }
+        .config-section {
+            background-color: #fff3cd;
+            border-color: #ffeaa7;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .config-section h3 {
+            color: #856404;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Test API PHP Pure - Sous-Actions Stratelia</h1>
+        
+        <div class="config-section">
+            <h3>⚙️ Configuration Requise</h3>
+            <p><strong>1.</strong> Modifiez le fichier <code>config/database.php</code> avec vos paramètres de base de données</p>
+            <p><strong>2.</strong> Assurez-vous que votre serveur web pointe vers le dossier <code>api/</code></p>
+            <p><strong>3.</strong> Vérifiez que l'extension PDO MySQL est activée</p>
+        </div>
+        
+        <div class="section">
+            <h2>📋 Endpoints Disponibles</h2>
+            <div class="endpoint">
+                <strong>GET</strong> /api/sous-actions<br>
+                <em>Liste toutes les sous-actions avec pagination</em>
+            </div>
+            <div class="endpoint">
+                <strong>GET</strong> /api/sous-actions/hierarchy?code=CODE<br>
+                <em>Récupère la hiérarchie complète par code</em>
+            </div>
+            <div class="endpoint">
+                <strong>GET</strong> /api/sous-actions/hierarchy?id=ID<br>
+                <em>Récupère la hiérarchie complète par ID</em>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔍 Test de Récupération par Code ou ID</h2>
+            <div class="form-group">
+                <label for="searchType">Type de recherche :</label>
+                <select id="searchType">
+                    <option value="code">Par Code</option>
+                    <option value="id">Par ID</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="searchValue">Code ou ID de la sous-action :</label>
+                <input type="text" id="searchValue" placeholder="Ex: SA001 ou 1">
+            </div>
+            <button onclick="testHierarchy()">🔍 Récupérer la Hiérarchie</button>
+            <div id="hierarchyResult" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="section">
+            <h2>📊 Test de Liste des Sous-Actions</h2>
+            <div class="form-group">
+                <label for="perPage">Nombre d'éléments par page :</label>
+                <input type="number" id="perPage" value="10" min="1" max="100">
+            </div>
+            <div class="form-group">
+                <label for="page">Numéro de page :</label>
+                <input type="number" id="page" value="1" min="1">
+            </div>
+            <button onclick="testList()">📋 Lister les Sous-Actions</button>
+            <div id="listResult" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="section">
+            <h2>🔧 Test de Connexion à la Base de Données</h2>
+            <button onclick="testConnection()">🔌 Tester la Connexion</button>
+            <div id="connectionResult" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="section">
+            <h2>ℹ️ Informations sur l'API</h2>
+            <p><strong>Base URL :</strong> <code id="baseUrl"></code></p>
+            <p><strong>Format de réponse :</strong> JSON</p>
+            <p><strong>Encodage :</strong> UTF-8</p>
+            <p><strong>Méthodes supportées :</strong> GET</p>
+            <p><strong>Type :</strong> API PHP Pure (sans framework)</p>
+        </div>
+    </div>
+
+    <script>
+        // Définir l'URL de base
+        const baseUrl = window.location.origin + '/api';
+        document.getElementById('baseUrl').textContent = baseUrl;
+        
+        async function testHierarchy() {
+            const searchType = document.getElementById('searchType').value;
+            const searchValue = document.getElementById('searchValue').value;
+            const resultDiv = document.getElementById('hierarchyResult');
+            
+            if (!searchValue.trim()) {
+                showResult(resultDiv, 'Veuillez saisir un code ou un ID', 'error');
+                return;
+            }
+            
+            const param = searchType === 'code' ? 'code' : 'id';
+            const url = `${baseUrl}/sous-actions/hierarchy?${param}=${encodeURIComponent(searchValue)}`;
+            
+            try {
+                showResult(resultDiv, 'Chargement...', '');
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult(resultDiv, JSON.stringify(data, null, 2), 'success');
+                } else {
+                    showResult(resultDiv, `Erreur ${response.status}: ${JSON.stringify(data, null, 2)}`, 'error');
+                }
+            } catch (error) {
+                showResult(resultDiv, `Erreur de connexion: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testList() {
+            const perPage = document.getElementById('perPage').value;
+            const page = document.getElementById('page').value;
+            const resultDiv = document.getElementById('listResult');
+            
+            const url = `${baseUrl}/sous-actions?per_page=${perPage}&page=${page}`;
+            
+            try {
+                showResult(resultDiv, 'Chargement...', '');
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult(resultDiv, JSON.stringify(data, null, 2), 'success');
+                } else {
+                    showResult(resultDiv, `Erreur ${response.status}: ${JSON.stringify(data, null, 2)}`, 'error');
+                }
+            } catch (error) {
+                showResult(resultDiv, `Erreur de connexion: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testConnection() {
+            const resultDiv = document.getElementById('connectionResult');
+            
+            try {
+                showResult(resultDiv, 'Test de connexion en cours...', '');
+                const response = await fetch(`${baseUrl}/`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult(resultDiv, `✅ Connexion réussie!\n\n${JSON.stringify(data, null, 2)}`, 'success');
+                } else {
+                    showResult(resultDiv, `❌ Erreur de connexion: ${JSON.stringify(data, null, 2)}`, 'error');
+                }
+            } catch (error) {
+                showResult(resultDiv, `❌ Erreur de connexion: ${error.message}`, 'error');
+            }
+        }
+        
+        function showResult(element, content, type) {
+            element.style.display = 'block';
+            element.textContent = content;
+            element.className = 'result ' + type;
+        }
+        
+        // Test automatique au chargement de la page
+        window.onload = function() {
+            console.log('Page de test API PHP pure chargée');
+            console.log('Base URL:', baseUrl);
+        };
+    </script>
+</body>
+</html>

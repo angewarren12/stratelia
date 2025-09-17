@@ -1,0 +1,23 @@
+<!-- Vue liste des sous-actions -->
+<div class="sous-action-list-container p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="mb-0">
+            <i class="fas fa-list-check me-2" style="color: {{ $pilier->getHierarchicalColor(5) }};"></i>
+            Détails de la Sous-action : {{ $selectedSousAction->libelle }}
+        </h4>
+    </div>
+
+    <!-- Zone de recherche pour les activités de la sous-action -->
+    @include('livewire.pilier-hierarchique-v2.components.search-box', [
+        'searchId' => 'searchActivitesSousAction',
+        'placeholder' => 'Rechercher dans les activités de cette sous-action...',
+        'totalCount' => 0,
+        'showFilters' => false
+    ])
+    
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle me-2"></i>
+        <strong>Composant en cours de développement</strong><br>
+        Cette vue affichera bientôt les détails complets de la sous-action avec toutes les fonctionnalités et une zone de recherche pour ses activités.
+    </div>
+</div>

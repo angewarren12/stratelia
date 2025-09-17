@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test API Power BI - Stratelia</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .api-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .api-section h3 {
+            color: #34495e;
+            margin-top: 0;
+        }
+        .endpoint {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-left: 4px solid #3498db;
+            border-radius: 3px;
+        }
+        .method {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+        .get { background-color: #27ae60; color: white; }
+        .post { background-color: #f39c12; color: white; }
+        .put { background-color: #3498db; color: white; }
+        .delete { background-color: #e74c3c; color: white; }
+        .url {
+            font-family: monospace;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        .description {
+            color: #7f8c8d;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        .test-button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .test-button:hover {
+            background-color: #2980b9;
+        }
+        .response {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .api-keys {
+            background-color: #e8f5e8;
+            border: 1px solid #27ae60;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .api-keys h3 {
+            color: #27ae60;
+            margin-top: 0;
+        }
+        .key {
+            font-family: monospace;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 5px 10px;
+            border-radius: 3px;
+            margin: 5px 0;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 API Power BI - Stratelia</h1>
+        
+        <div class="api-keys">
+            <h3>🔑 Clés API disponibles</h3>
+            <div class="key">powerbi_dev_2024_abc12345</div> (Development - read, write)<br>
+            <div class="key">powerbi_prod_2024_def67890</div> (Production - read)<br>
+            <div class="key">powerbi_test_2024_ghi09876</div> (Testing - read, write)
+        </div>
+
+        <div class="api-section">
+            <h3>📊 Santé de l'API</h3>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="url">/api/powerbi/health</span>
+                <button class="test-button" onclick="testEndpoint('/api/powerbi/health', 'GET')">Tester</button>
+                <div class="description">Vérifie la connectivité et retourne les statistiques de base</div>
+                <div id="response-health" class="response" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>🔑 Clés API</h3>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="url">/api/powerbi/api-keys</span>
+                <button class="test-button" onclick="testEndpoint('/api/powerbi/api-keys', 'GET')">Tester</button>
+                <div class="description">Retourne toutes les clés API avec leurs informations</div>
+                <div id="response-api-keys" class="response" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>🏗️ Piliers</h3>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="url">/api/powerbi/piliers</span>
+                <button class="test-button" onclick="testEndpoint('/api/powerbi/piliers', 'GET')">Tester</button>
+                <div class="description">Liste de tous les piliers avec leurs métriques</div>
+                <div id="response-piliers" class="response" style="display: none;"></div>
+            </div>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="url">/api/powerbi/piliers/{code}</span>
+                <button class="test-button" onclick="testEndpoint('/api/powerbi/piliers/P1', 'GET')">Tester P1</button>
+                <div class="description">Détails d'un pilier par son code</div>
+                <div id="response-pilier-details" class="response" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>🎯 Objectifs Stratégiques</h3>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="url">/api/powerbi/objectifs-strategiques</span>
+                <button class="test-button" onclick="testEndpoint('/api/powerbi/objectifs-strategiques', 'GET')">Tester</button>
+                <div class="description">Liste de tous les objectifs stratégiques</div>
+                <div id="response-objectifs-strategiques" class="response" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>📋 Objectifs Spécifiques</h3>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="url">/api/powerbi/objectifs-specifiques</span>
+                <button class="test-button" onclick="testEndpoint('/api/powerbi/objectifs-specifiques', 'GET')">Tester</button>
+                <div class="description">Liste de tous les objectifs spécifiques</div>
+                <div id="response-objectifs-specifiques" class="response" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>⚡ Actions</h3>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="url">/api/powerbi/actions</span>
+                <button class="test-button" onclick="testEndpoint('/api/powerbi/actions', 'GET')">Tester</button>
+                <div class="description">Liste de toutes les actions</div>
+                <div id="response-actions" class="response" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>🔧 Sous-actions</h3>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="url">/api/powerbi/sous-actions</span>
+                <button class="test-button" onclick="testEndpoint('/api/powerbi/sous-actions', 'GET')">Tester</button>
+                <div class="description">Liste de toutes les sous-actions</div>
+                <div id="response-sous-actions" class="response" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>📅 Activités</h3>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="url">/api/powerbi/activities</span>
+                <button class="test-button" onclick="testEndpoint('/api/powerbi/activities', 'GET')">Tester</button>
+                <div class="description">Liste de toutes les activités</div>
+                <div id="response-activities" class="response" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>📚 Documentation Swagger</h3>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="url">/api/documentation</span>
+                <button class="test-button" onclick="window.open('http://localhost:8083/api/documentation', '_blank')">Ouvrir Swagger</button>
+                <div class="description">Documentation interactive complète de l'API</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8083';
+        const API_KEY = 'powerbi_dev_2024_abc12345'; // Clé de développement
+
+        async function testEndpoint(endpoint, method = 'GET') {
+            const responseId = 'response-' + endpoint.replace('/api/powerbi/', '').replace('/', '-');
+            const responseDiv = document.getElementById(responseId);
+            
+            if (responseDiv.style.display === 'none') {
+                responseDiv.style.display = 'block';
+                responseDiv.textContent = 'Chargement...';
+            }
+
+            try {
+                const url = API_BASE_URL + endpoint;
+                const options = {
+                    method: method,
+                    headers: {
+                        'X-API-Key': API_KEY,
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    }
+                };
+
+                const response = await fetch(url, options);
+                const data = await response.json();
+                
+                responseDiv.textContent = JSON.stringify(data, null, 2);
+                
+                if (response.ok) {
+                    responseDiv.style.backgroundColor = '#d5f4e6';
+                    responseDiv.style.borderLeft = '4px solid #27ae60';
+                } else {
+                    responseDiv.style.backgroundColor = '#fadbd8';
+                    responseDiv.style.borderLeft = '4px solid #e74c3c';
+                }
+            } catch (error) {
+                responseDiv.textContent = 'Erreur: ' + error.message;
+                responseDiv.style.backgroundColor = '#fadbd8';
+                responseDiv.style.borderLeft = '4px solid #e74c3c';
+            }
+        }
+
+        // Test automatique de l'endpoint de santé au chargement
+        window.onload = function() {
+            testEndpoint('/api/powerbi/health', 'GET');
+        };
+    </script>
+</body>
+</html>
+
+
